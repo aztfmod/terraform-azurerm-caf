@@ -54,7 +54,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
     max_pods                      = try(var.settings.default_node_pool.max_pods, 30)
     min_count                     = try(var.settings.default_node_pool.min_count, null)
     name                          = var.settings.default_node_pool.name //azurecaf_name.default_node_pool.result
-    node_count                    = try(var.settings.default_node_pool.node_count, 1)
+    node_count                    = try(var.settings.default_node_pool.enable_auto_scaling, false) ? null : try(var.settings.default_node_pool.node_count, 1)
     node_labels                   = try(var.settings.default_node_pool.node_labels, null)
     node_public_ip_prefix_id      = try(var.settings.default_node_pool.node_public_ip_prefix_id, null)
     only_critical_addons_enabled  = try(var.settings.default_node_pool.only_critical_addons_enabled, false)
@@ -330,6 +330,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
       docker_bridge_cidr  = try(network_profile.value.docker_bridge_cidr, null)
       outbound_type       = try(network_profile.value.outbound_type, null)
       pod_cidr            = try(network_profile.value.pod_cidr, null)
+      pod_cidrs           = try(network_profile.value.pod_cidrs, null)
       service_cidr        = try(network_profile.value.service_cidr, null)
       service_cidrs       = try(network_profile.value.network_cidrs, null)
       load_balancer_sku   = try(network_profile.value.load_balancer_sku, null)
@@ -582,6 +583,6 @@ resource "azurerm_kubernetes_cluster_node_pool" "nodepools" {
 
   max_count  = try(each.value.max_count, null)
   min_count  = try(each.value.min_count, null)
-  node_count = try(each.value.node_count, null)
+  node_count = try(each.value.enable_auto_scaling, false) ? null : try(each.value.node_count, 1)
 }
 

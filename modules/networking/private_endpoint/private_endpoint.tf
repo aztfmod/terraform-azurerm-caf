@@ -52,7 +52,6 @@ resource "azurerm_private_endpoint" "pep" {
       member_name        = lookup(ip_configuration.value, "member_name", null)
     }
   }
-
 }
 
 resource "time_sleep" "delay" {

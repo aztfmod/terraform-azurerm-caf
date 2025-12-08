@@ -25,6 +25,9 @@ locals {
     azuread_service_principal_passwords = try(var.azuread.azuread_service_principal_passwords, {})
     azuread_service_principals          = try(var.azuread.azuread_service_principals, {})
     azuread_users                       = try(var.azuread.azuread_users, {})
+    azuread_federated_credentials       = try(var.azuread.azuread_federated_credentials, {})
+    azuread_app_role_assignments        = try(var.azuread.azuread_app_role_assignments, {})
+    azuread_dynamic_groups              = try(var.azuread.azuread_dynamic_groups, {})
   }
 
   client_config = var.client_config == {} ? {
@@ -207,6 +210,8 @@ locals {
     signalr_services            = local.combined_objects_signalr_services
     storage_accounts            = local.combined_objects_storage_accounts
     networking                  = local.combined_objects_networking
+    azuread_applications        = local.combined_objects_azuread_applications
+    cosmosdb_sql_databases      = local.combined_objects_cosmosdb_sql_databases
   }
 
   dynamic_app_config_combined_objects = {
@@ -257,18 +262,18 @@ locals {
     maps_accounts = try(var.maps.maps_accounts, {})
   }
   messaging = {
-    signalr_services                    = try(var.messaging.signalr_services, {})
-    servicebus_namespaces               = try(var.messaging.servicebus_namespaces, {})
-    servicebus_queues                   = try(var.messaging.servicebus_queues, {})
-    servicebus_topics                   = try(var.messaging.servicebus_topics, {})
-    eventgrid_domain                    = try(var.messaging.eventgrid_domain, {})
-    eventgrid_topic                     = try(var.messaging.eventgrid_topic, {})
-    eventgrid_event_subscription        = try(var.messaging.eventgrid_event_subscription, {})
-    eventgrid_domain_topic              = try(var.messaging.eventgrid_domain_topic, {})
-    eventgrid_system_topic              = try(var.messaging.eventgrid_system_topic, {})
-    eventgrid_system_event_subscription = try(var.messaging.eventgrid_system_event_subscription, {})
-    web_pubsubs                         = try(var.messaging.web_pubsubs, {})
-    web_pubsub_hubs                     = try(var.messaging.web_pubsub_hubs, {})
+    signalr_services                          = try(var.messaging.signalr_services, {})
+    servicebus_namespaces                     = try(var.messaging.servicebus_namespaces, {})
+    servicebus_queues                         = try(var.messaging.servicebus_queues, {})
+    servicebus_topics                         = try(var.messaging.servicebus_topics, {})
+    eventgrid_domain                          = try(var.messaging.eventgrid_domain, {})
+    eventgrid_topic                           = try(var.messaging.eventgrid_topic, {})
+    eventgrid_event_subscription              = try(var.messaging.eventgrid_event_subscription, {})
+    eventgrid_domain_topic                    = try(var.messaging.eventgrid_domain_topic, {})
+    eventgrid_system_topic                    = try(var.messaging.eventgrid_system_topic, {})
+    eventgrid_system_topic_event_subscription = try(var.messaging.eventgrid_system_topic_event_subscription, {})
+    web_pubsubs                               = try(var.messaging.web_pubsubs, {})
+    web_pubsub_hubs                           = try(var.messaging.web_pubsub_hubs, {})
   }
 
   networking = {
@@ -290,6 +295,7 @@ locals {
     ddos_services                                           = try(var.networking.ddos_services, {})
     dns_zone_records                                        = try(var.networking.dns_zone_records, {})
     dns_zones                                               = try(var.networking.dns_zones, {})
+    dns_zone_delegations                                    = try(var.networking.dns_zone_delegations, {})
     domain_name_registrations                               = try(var.networking.domain_name_registrations, {})
     express_route_circuit_authorizations                    = try(var.networking.express_route_circuit_authorizations, {})
     express_route_circuit_peerings                          = try(var.networking.express_route_circuit_peerings, {})
@@ -311,6 +317,7 @@ locals {
     load_balancers                                          = try(var.networking.load_balancers, {})
     local_network_gateways                                  = try(var.networking.local_network_gateways, {})
     nat_gateways                                            = try(var.networking.nat_gateways, {})
+    network_connection_monitors                             = try(var.networking.network_connection_monitors, {})
     network_interface_backend_address_pool_association      = try(var.networking.network_interface_backend_address_pool_association, {})
     network_profiles                                        = try(var.networking.network_profiles, {})
     network_security_group_definition                       = try(var.networking.network_security_group_definition, {})
@@ -338,6 +345,7 @@ locals {
     virtual_hub_er_gateway_connections                      = try(var.networking.virtual_hub_er_gateway_connections, {})
     virtual_hub_route_table_routes                          = try(var.networking.virtual_hub_route_table_routes, {})
     virtual_hub_route_tables                                = try(var.networking.virtual_hub_route_tables, {})
+    virtual_hub_routing_intents                             = try(var.networking.virtual_hub_routing_intents, {})
     virtual_hubs                                            = try(var.networking.virtual_hubs, {})
     virtual_network_gateway_connections                     = try(var.networking.virtual_network_gateway_connections, {})
     virtual_network_gateways                                = try(var.networking.virtual_network_gateways, {})
@@ -396,6 +404,9 @@ locals {
     packer_build                              = try(var.shared_services.packer_build, {})
     recovery_vaults                           = try(var.shared_services.recovery_vaults, {})
     shared_image_galleries                    = try(var.shared_services.shared_image_galleries, {})
+    cost_anomaly_alert                        = try(var.shared_services.cost_anomaly_alert, {})
+    gallery_application                       = try(var.shared_services.gallery_application, {})
+    gallery_application_version               = try(var.shared_services.gallery_application_version, {})
   }
 
   storage = {
@@ -415,7 +426,9 @@ locals {
     azurerm_application_insights_web_test          = try(var.webapp.azurerm_application_insights_web_test, {})
     azurerm_application_insights_standard_web_test = try(var.webapp.azurerm_application_insights_standard_web_test, {})
     function_apps                                  = try(var.webapp.function_apps, {})
+    linux_web_apps                                 = try(var.webapp.linux_web_apps, {})
     static_sites                                   = try(var.webapp.static_sites, {})
+    windows_web_apps                               = try(var.webapp.windows_web_apps, {})
   }
 
   enable = {
